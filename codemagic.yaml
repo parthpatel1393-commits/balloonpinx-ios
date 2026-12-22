@@ -12,6 +12,6 @@ workflows:
           npx cap sync ios
       - name: Build iOS App (Unsigned Test)
         script: |
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive CODE_SIGNING_ALLOWED=NO
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive CODE_SIGNING_ALLOWED=NO
     artifacts:
       - build/App.xcarchive
