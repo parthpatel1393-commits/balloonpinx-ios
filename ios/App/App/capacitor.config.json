@@ -1,0 +1,12 @@
+{
+	"appId": "com.balloonpinx.game",
+	"appName": "BalloonPinx",
+	"webDir": "www",
+	"backgroundColor": "#fbf6ec",
+	"android": {
+		"allowMixedContent": false
+	},
+	"packageClassList": [
+		"AppPlugin"
+	]
+}
