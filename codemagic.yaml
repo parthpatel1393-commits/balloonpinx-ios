@@ -7,8 +7,10 @@ workflows:
       app_store_connect: Codemagic
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.telishnastudios.balloonpinx
+        provisioning_profiles:
+          - balloonpinx_profile
+        certificates:
+          - BalloonPinx Distribution
     scripts:
       - name: Install npm dependencies
         script: |
@@ -16,6 +18,9 @@ workflows:
       - name: Sync Capacitor iOS
         script: |
           npx cap sync ios
+      - name: Update Bundle ID in Xcode project
+        script: |
+          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = com.telishnastudios.balloonpinx;/g' ios/App/App.xcodeproj/project.pbxproj
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles
@@ -30,5 +35,6 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
 
     
