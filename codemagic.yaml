@@ -1,40 +1,41 @@
 workflows:
-  ios-release:
-    name: BalloonPinx iOS Release
-    max_build_duration: 60
-    instance_type: mac_mini_m2
-    integrations:
-      app_store_connect: Codemagic
-    environment:
-      ios_signing:
-        provisioning_profiles:
-          - balloonpinx_profile
-        certificates:
-          - BalloonPinx Distribution
-    scripts:
-      - name: Install npm dependencies
-        script: |
-          npm install
-      - name: Sync Capacitor iOS
-        script: |
-          npx cap sync ios
-      - name: Update Bundle ID in Xcode project
-        script: |
-          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = com.telishnastudios.balloonpinx;/g' ios/App/App.xcodeproj/project.pbxproj
-      - name: Set up code signing settings on Xcode project
-        script: |
-          xcode-project use-profiles
-      - name: Build ipa for distribution
-        script: |
-          xcode-project build-ipa \
-            --project "ios/App/App.xcodeproj" \
-            --scheme "App"
-    artifacts:
-      - build/ios/ipa/*.ipa
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: true
-
+ios-release:
+name: BalloonPinx iOS Release
+max_build_duration: 60
+instance_type: mac_mini_m2
+integrations:
+app_store_connect: Codemagic
+environment:
+ios_signing:
+provisioning_profiles:
+- balloonpinx_profile
+certificates:
+- BalloonPinx Distribution
+scripts:
+- name: Install npm dependencies
+script: |
+npm install
+- name: Sync Capacitor iOS
+script: |
+npx cap sync ios
+- name: Update Bundle ID and Version in Xcode project
+script: |
+sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = .;/PRODUCT_BUNDLE_IDENTIFIER = com.telishnastudios.balloonpinx;/g' ios/App/App.xcodeproj/project.pbxproj
+sed -i '' 's/MARKETING_VERSION = .;/MARKETING_VERSION = 1.0.1;/g' ios/App/App.xcodeproj/project.pbxproj
+sed -i '' 's/CURRENT_PROJECT_VERSION = .;/CURRENT_PROJECT_VERSION = 2;/g' ios/App/App.xcodeproj/project.pbxproj
+- name: Set up code signing settings on Xcode project
+script: |
+xcode-project use-profiles
+- name: Build ipa for distribution
+script: |
+xcode-project build-ipa 
+--project "ios/App/App.xcodeproj" 
+--scheme "App"
+artifacts:
+- build/ios/ipa/.ipa
+publishing:
+app_store_connect:
+auth: integration
+submit_to_testflight: true
 
     
