@@ -11,6 +11,7 @@ let package = Package(
             targets: ["CapApp-SPM"])
     ],
     dependencies: [
+        .package(url: "https://github.com/firebase/firebase-ios-sdk.git", from: "12.0.0"),
         .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
         .package(name: "CapacitorApp", path: "../../../node_modules/@capacitor/app")
     ],
@@ -18,6 +19,8 @@ let package = Package(
         .target(
             name: "CapApp-SPM",
             dependencies: [
+                .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
+                .product(name: "FirebaseAnalytics", package: "firebase-ios-sdk"),
                 .product(name: "Capacitor", package: "capacitor-ios"),
                 .product(name: "CapacitorApp", package: "CapacitorApp")
             ]
