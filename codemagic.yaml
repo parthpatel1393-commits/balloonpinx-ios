@@ -16,10 +16,10 @@ workflows:
         script: npm install
       - name: Sync Capacitor iOS
         script: npx cap sync ios
-      - name: Add Firebase to Package.swift after cap sync
-        script: node setup-firebase-ios.js
       - name: Update Bundle ID and Version in Xcode project
         script: sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = com.telishnastudios.balloonpinx;/g; s/MARKETING_VERSION = .*;/MARKETING_VERSION = 1.0.3;/g; s/CURRENT_PROJECT_VERSION = .*;/CURRENT_PROJECT_VERSION = 5;/g' ios/App/App.xcodeproj/project.pbxproj
+      - name: Add Firebase to Package.swift after cap sync
+        script: node setup-firebase-ios.js
       - name: Set up code signing settings on Xcode project
         script: xcode-project use-profiles
       - name: Build ipa for distribution
